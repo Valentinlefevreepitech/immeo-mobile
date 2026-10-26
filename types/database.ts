@@ -4,7 +4,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: '14.5';
+    PostgrestVersion: '14.1';
   };
   public: {
     Tables: {
@@ -4824,6 +4824,7 @@ export type Database = {
       resolutions: {
         Row: {
           abstentions: number | null;
+          amendee_en_seance: boolean;
           assemblee_id: string;
           created_at: string | null;
           description: string | null;
@@ -4840,6 +4841,7 @@ export type Database = {
         };
         Insert: {
           abstentions?: number | null;
+          amendee_en_seance?: boolean;
           assemblee_id: string;
           created_at?: string | null;
           description?: string | null;
@@ -4856,6 +4858,7 @@ export type Database = {
         };
         Update: {
           abstentions?: number | null;
+          amendee_en_seance?: boolean;
           assemblee_id?: string;
           created_at?: string | null;
           description?: string | null;
@@ -5470,6 +5473,68 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'v_revisions_loyer_a_venir';
             referencedColumns: ['apartment_id'];
+          },
+        ];
+      };
+      votes_correspondance: {
+        Row: {
+          assemblee_id: string;
+          choix: string;
+          coproprietaire_id: string;
+          created_at: string;
+          id: string;
+          resolution_id: string;
+          tantiemes: number;
+          updated_at: string;
+        };
+        Insert: {
+          assemblee_id: string;
+          choix: string;
+          coproprietaire_id: string;
+          created_at?: string;
+          id?: string;
+          resolution_id: string;
+          tantiemes: number;
+          updated_at?: string;
+        };
+        Update: {
+          assemblee_id?: string;
+          choix?: string;
+          coproprietaire_id?: string;
+          created_at?: string;
+          id?: string;
+          resolution_id?: string;
+          tantiemes?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'votes_correspondance_assemblee_id_fkey';
+            columns: ['assemblee_id'];
+            isOneToOne: false;
+            referencedRelation: 'assemblees';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'votes_correspondance_assemblee_id_fkey';
+            columns: ['assemblee_id'];
+            isOneToOne: false;
+            referencedRelation: 'assemblees_stats';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'votes_correspondance_coproprietaire_id_fkey';
+            columns: ['coproprietaire_id'];
+            isOneToOne: false;
+            referencedRelation: 'coproprietaires';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'votes_correspondance_resolution_id_fkey';
+            columns: ['resolution_id'];
+            isOneToOne: false;
+            referencedRelation: 'resolutions';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -6311,6 +6376,7 @@ export type Database = {
           tbl_name: string;
         }[];
       };
+      cloture_vote: { Args: { p_date_assemblee: string }; Returns: string };
       create_etat_date_with_calculation: {
         Args: {
           p_cabinet_id?: string;
@@ -6340,6 +6406,7 @@ export type Database = {
       };
       decrypt_sensitive_data: { Args: { p_data: string }; Returns: string };
       encrypt_sensitive_data: { Args: { p_data: string }; Returns: string };
+      etat_vote_ag: { Args: { p_assemblee_id: string }; Returns: Json };
       find_resident_match_by_email: { Args: { p_email: string }; Returns: Json };
       get_current_user_profile: {
         Args: never;
@@ -6429,6 +6496,10 @@ export type Database = {
         };
         Returns: string;
       };
+      marquer_resolution_amendee: {
+        Args: { p_amendee: boolean; p_resolution_id: string };
+        Returns: undefined;
+      };
       mask_iban: { Args: { p_iban: string }; Returns: string };
       migrate_coproprietaires_iban: {
         Args: never;
@@ -6443,6 +6514,7 @@ export type Database = {
           tbl_name: string;
         }[];
       };
+      recap_votes_ag: { Args: { p_assemblee_id: string }; Returns: Json };
       record_consent: {
         Args: {
           p_cgu_version?: string;
@@ -6470,6 +6542,10 @@ export type Database = {
           p_titulaire?: string;
         };
         Returns: boolean;
+      };
+      voter_par_correspondance: {
+        Args: { p_choix: string; p_resolution_id: string };
+        Returns: Json;
       };
       withdraw_consent: {
         Args: { p_entity_id: string; p_entity_type: string; p_reason?: string };
