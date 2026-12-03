@@ -149,58 +149,62 @@ export default function AccueilScreen() {
 
             <YStack paddingHorizontal={24} gap={26}>
               {/* Carte hero : code immeuble */}
-              <GradientCard radius={28} padding={26}>
-                <YStack gap={14}>
-                  <Text
-                    fontFamily="$body"
-                    fontSize={13}
-                    fontWeight="600"
-                    color={colors.primary[600]}
-                    letterSpacing={0.5}
-                    textTransform="uppercase"
-                  >
-                    Code immeuble
-                  </Text>
-                  <Text
-                    fontFamily="$heading"
-                    fontSize={42}
-                    fontWeight="800"
-                    letterSpacing={10}
-                    lineHeight={42}
-                    color={colors.primary[900]}
-                  >
-                    {building.code}
-                  </Text>
-                  <XStack>
-                    <XStack
-                      alignItems="center"
-                      gap={8}
-                      backgroundColor={colors.white}
-                      borderRadius={999}
-                      paddingVertical={9}
-                      paddingHorizontal={16}
-                      pressStyle={{ scale: 0.95 }}
-                      onPress={handleCopyCode}
-                      role="button"
-                      aria-label="Copier le code immeuble"
+              {building.code ? (
+                <GradientCard radius={28} padding={26}>
+                  <YStack gap={14}>
+                    <Text
+                      fontFamily="$body"
+                      fontSize={13}
+                      fontWeight="600"
+                      color={colors.primary[600]}
+                      letterSpacing={0.5}
+                      textTransform="uppercase"
                     >
-                      {copied ? (
-                        <Check size={14} color={colors.primary[500]} strokeWidth={2.5} />
-                      ) : (
-                        <Copy size={14} color={colors.primary[500]} strokeWidth={2} />
-                      )}
-                      <Text
-                        fontFamily="$body"
-                        fontSize={13}
-                        fontWeight="600"
-                        color={colors.primary[500]}
+                      Code immeuble
+                    </Text>
+                    <Text
+                      fontFamily="$heading"
+                      fontSize={42}
+                      fontWeight="800"
+                      letterSpacing={10}
+                      lineHeight={42}
+                      color={colors.primary[900]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                    >
+                      {building.code}
+                    </Text>
+                    <XStack>
+                      <XStack
+                        alignItems="center"
+                        gap={8}
+                        backgroundColor={colors.white}
+                        borderRadius={999}
+                        paddingVertical={9}
+                        paddingHorizontal={16}
+                        pressStyle={{ scale: 0.95 }}
+                        onPress={handleCopyCode}
+                        role="button"
+                        aria-label="Copier le code immeuble"
                       >
-                        {copied ? 'Copié' : 'Copier'}
-                      </Text>
+                        {copied ? (
+                          <Check size={14} color={colors.primary[500]} strokeWidth={2.5} />
+                        ) : (
+                          <Copy size={14} color={colors.primary[500]} strokeWidth={2} />
+                        )}
+                        <Text
+                          fontFamily="$body"
+                          fontSize={13}
+                          fontWeight="600"
+                          color={colors.primary[500]}
+                        >
+                          {copied ? 'Copié' : 'Copier'}
+                        </Text>
+                      </XStack>
                     </XStack>
-                  </XStack>
-                </YStack>
-              </GradientCard>
+                  </YStack>
+                </GradientCard>
+              ) : null}
 
               {/* Actions rapides */}
               <XStack justifyContent="space-between">

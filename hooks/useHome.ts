@@ -38,7 +38,7 @@ export function useHome() {
 
   // Map Supabase data to the shape screens expect, falling back to fixtures
   const building = copropriete
-    ? { name: copropriete.nom, code: copropriete.code_acces ?? '' }
+    ? { name: copropriete.nom, code: copropriete.invite_code ?? '' }
     : MOCK_BUILDING;
 
   const gardien = caretaker
